@@ -10,14 +10,14 @@
   --sky1:#6fb6ff;--sky2:#ffd3bd;--sky3:#ffeab5;
   --m1:#c3cdef;--m2:#97aadf;--m3:#6483c8;--m4:#2f4f94;
   --ink:#1b2340;--sub:#4a5580;--glass:rgba(255,255,255,.66);--line:rgba(27,35,64,.14);
-  --accent:#ff6b6b;--accent2:#ffb347;--ok:#1fa971;--bad:#e5484d;--stars:0;--orb:#fff3b0;
+  --pop:#fff;--accent:#ff6b6b;--accent2:#ffb347;--ok:#1fa971;--bad:#e5484d;--stars:0;--orb:#fff3b0;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pop:#1a1a4a;
   --sky1:#0a0e2e;--sky2:#2b2468;--sky3:#7a4496;
   --m1:#4a4a8f;--m2:#34346f;--m3:#222252;--m4:#12122f;
   --ink:#eef0ff;--sub:#b5b9e6;--glass:rgba(22,22,66,.58);--line:rgba(255,255,255,.16);--stars:1;--orb:#f4f1ff;}}
-:root[data-theme="dark"]{
+:root[data-theme="dark"]{--pop:#1a1a4a;
   --sky1:#0a0e2e;--sky2:#2b2468;--sky3:#7a4496;
   --m1:#4a4a8f;--m2:#34346f;--m3:#222252;--m4:#12122f;
   --ink:#eef0ff;--sub:#b5b9e6;--glass:rgba(22,22,66,.58);--line:rgba(255,255,255,.16);--stars:1;--orb:#f4f1ff;}
@@ -89,6 +89,20 @@ footer{text-align:center;color:var(--ink);font-weight:300;padding:0 20px 40px;op
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .opt{text-align:center;padding:10px;font-weight:500}
 .xb{border:1px solid var(--line);background:transparent;font:inherit;color:var(--ink);cursor:pointer}
 .sc{max-height:56vh;overflow:auto;padding-right:4px}
+.fbk{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;font:inherit;font-weight:500;border:0;border-radius:99px;padding:12px 18px;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer}
+.fbm{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+.fbc{position:relative;width:100%;max-width:440px;max-height:90vh;overflow:auto;background:var(--pop);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.fbc h2{margin:0 0 4px;font-size:22px}
+.fbx{position:absolute;top:10px;right:12px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.st{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
+.st button{font-size:34px;line-height:1;border:0;background:transparent;color:color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer;padding:2px}
+.st button.on{color:#ffb800}
+.tp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tp button{font:inherit;font-size:14px;padding:7px 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tp button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.fbc textarea,.fbc input{width:100%;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.fbc textarea{resize:vertical}
+.err{color:var(--bad);font-size:14px;min-height:20px}
 @media (prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -118,6 +132,24 @@ footer{text-align:center;color:var(--ink);font-weight:300;padding:0 20px 40px;op
 
 <main class="wrap"><section class="card" id="card"></section></main>
 <footer>เลื่อนหน้าจอหรือขยับเมาส์ เพื่อดูฉากพารัลแลกซ์เคลื่อนไหว ✨</footer>
+
+<button class="fbk" id="fbBtn">💬 แสดงความคิดเห็น</button>
+<div class="fbm" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+ <div class="fbc">
+  <button class="fbx" id="fbX" aria-label="ปิด">✕</button>
+  <div id="fbForm">
+   <h2 id="fbTitle">แสดงความคิดเห็น</h2>
+   <p class="sub">เว็บนี้เป็นยังไงบ้าง? อยากให้เพิ่มหรือแก้อะไร บอกได้เลย</p>
+   <div class="st" role="group" aria-label="ให้คะแนน"><button aria-label="1 ดาว">★</button><button aria-label="2 ดาว">★</button><button aria-label="3 ดาว">★</button><button aria-label="4 ดาว">★</button><button aria-label="5 ดาว">★</button></div>
+   <div class="tp"><button data-v="ชอบ" class="on">👍 ชอบ</button><button data-v="อยากให้เพิ่ม">💡 อยากให้เพิ่ม</button><button data-v="พบปัญหา">🐞 พบปัญหา</button></div>
+   <textarea id="fbMsg" maxlength="500" rows="4" placeholder="พิมพ์ความคิดเห็นที่นี่…"></textarea>
+   <input id="fbName" maxlength="40" placeholder="ชื่อ (ไม่ใส่ก็ได้)">
+   <div class="err" id="fbErr"></div>
+   <button class="cta" id="fbSend" style="width:100%">ส่งความคิดเห็น</button>
+  </div>
+  <div id="fbDone" style="display:none;text-align:center"><div style="font-size:48px">🎉</div><h2>ขอบคุณมากนะ!</h2><p class="sub">ความคิดเห็นของคุณช่วยให้เกมดีขึ้น</p><button class="cta" id="fbOk">ปิด</button></div>
+ </div>
+</div>
 
 <script>
 const D={
@@ -311,6 +343,30 @@ function hist(){
   <div class="row"><button class="cta ghost" id="bk">← กลับ</button>${tot?'<button class="cta ghost" id="cl">ล้างประวัติ</button>':""}</div>`;
   $("#bk").onclick=menu;
   const c=$("#cl");if(c)c.onclick=()=>{c.textContent="กดอีกครั้งเพื่อยืนยันลบ";c.onclick=()=>{try{localStorage.removeItem(HK)}catch(e){}hist()}}}
+
+/* ---------- feedback ---------- */
+const FEEDBACK_URL="https://formspree.io/f/xkjbjkep"; // ใส่ลิงก์ฟอร์ม เช่น "https://formspree.io/f/xxxxxxxx"
+const fbM=$("#fbModal");let fbRate=0,fbType="ชอบ";
+const fbStars=()=>fbM.querySelectorAll(".st button").forEach((b,i)=>b.classList.toggle("on",i<fbRate));
+const fbClose=()=>{fbM.style.display="none";$("#fbForm").style.display="block";$("#fbDone").style.display="none"};
+$("#fbBtn").onclick=()=>{fbM.style.display="flex";$("#fbMsg").focus()};
+$("#fbX").onclick=fbClose;$("#fbOk").onclick=fbClose;
+fbM.onclick=e=>{if(e.target===fbM)fbClose()};
+addEventListener("keydown",e=>{if(e.key==="Escape")fbClose()});
+fbM.querySelectorAll(".st button").forEach((b,i)=>b.onclick=()=>{fbRate=i+1;fbStars()});
+fbM.querySelectorAll(".tp button").forEach(b=>b.onclick=()=>{fbType=b.dataset.v;fbM.querySelectorAll(".tp button").forEach(x=>x.classList.toggle("on",x===b))});
+$("#fbSend").onclick=async()=>{
+  const msg=$("#fbMsg").value.trim(),err=$("#fbErr"),btn=$("#fbSend");
+  if(!fbRate&&msg.length<3){err.textContent="ให้ดาวหรือพิมพ์ข้อความสักนิดนะ";return}
+  err.textContent="";btn.disabled=true;btn.textContent="กำลังส่ง…";
+  const data={rating:fbRate,type:fbType,message:msg,name:$("#fbName").value.trim(),time:new Date().toISOString()};
+  let ok=true;
+  if(FEEDBACK_URL){try{const r=await fetch(FEEDBACK_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});ok=r.ok}catch(e){ok=false}}
+  else{try{const a=JSON.parse(localStorage.getItem("vq-feedback")||"[]");a.push(data);localStorage.setItem("vq-feedback",JSON.stringify(a))}catch(e){}}
+  btn.disabled=false;btn.textContent="ส่งความคิดเห็น";
+  if(!ok){err.textContent="ส่งไม่สำเร็จ ลองใหม่อีกครั้งนะ";return}
+  $("#fbForm").style.display="none";$("#fbDone").style.display="block";
+  $("#fbMsg").value="";fbRate=0;fbStars()};
 menu();
 </script>
 </body>
